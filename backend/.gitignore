@@ -1,0 +1,23 @@
+# Environment variables — JANGAN diupload!
+.env
+
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environment
+venv/
+venv_ml/
+env/
+.venv/
+
+# Log files
+*.log
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db

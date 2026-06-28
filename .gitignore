@@ -1,0 +1,38 @@
+# Secrets
+.env
+*.env
+backend/*service*account*.json
+
+# Python
+venv/
+**/venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Flutter / Dart build artifacts
+flutter_app/build/
+flutter_app/.dart_tool/
+flutter_app/.flutter-plugins
+flutter_app/.flutter-plugins-dependencies
+flutter_app/.packages
+flutter_app/android/.gradle/
+flutter_app/android/app/build/
+flutter_app/android/local.properties
+flutter_app/ios/Pods/
+flutter_app/ios/.symlinks/
+flutter_app/ios/Flutter/Flutter.framework
+flutter_app/ios/Flutter/Flutter.podspec
+*.iml
+.idea/
+
+# ML training data — terlalu besar untuk git (puluhan GB), simpan terpisah
+ml_training/dataset/
+ml_training/raw_data/
+ml_training/logs/
+ml_training/backend/
+ml_training/__pycache__/
+
+# Leftover/unused clutter di root project
+/models/
+/{flutter_app/

@@ -1,0 +1,19 @@
+# backend/requirements.txt
+flask==3.0.2
+flask-cors==4.0.0
+tensorflow==2.15.0
+keras==2.15.0
+tensorboard==2.15.2
+tensorflow-estimator==2.15.0
+protobuf==4.25.3
+opencv-python-headless==4.9.0.80
+numpy==1.26.4
+Pillow==10.2.0
+matplotlib==3.8.4
+scikit-learn==1.4.2
+gunicorn==21.2.0
+python-dotenv==1.0.1
+# Supabase Python client (menggantikan firebase-admin)
+supabase==2.4.3
+psycopg2-binary==2.9.9
+PyJWT==2.8.0
