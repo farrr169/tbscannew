@@ -119,11 +119,15 @@ class _ScanScreenState extends State<ScanScreen> {
       } catch (_) {}
 
       // Kirim notifikasi email setiap scan berhasil (TB Positif maupun Normal)
+      // Label ditentukan dari confidence >= threshold, sama seperti tampilan di app
+      final emailLabel = saved.confidence >= AppConstants.confidenceThreshold
+          ? 'TB POSITIF'
+          : 'NORMAL';
       try {
         await ApiService.sendScanResultEmail(
           toEmail:        user.email,
           patientName:    saved.patientName,
-          label:          saved.label,
+          label:          emailLabel,
           confidence:     saved.confidence,
           recommendation: saved.recommendation,
         );
