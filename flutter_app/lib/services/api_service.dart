@@ -85,9 +85,10 @@ class ApiService {
   // ── Notifikasi Email (TB Positif) ──────────────────────────────────────
   // Dipanggil dari scan_screen.dart setelah hasil pemeriksaan disimpan dan
   // labelnya TB POSITIF. Backend Flask yang mengirim emailnya lewat SMTP.
-  static Future<bool> sendTbAlertEmail({
+  static Future<bool> sendScanResultEmail({
     required String toEmail,
     required String patientName,
+    required String label,
     required double confidence,
     required String recommendation,
   }) async {
@@ -97,9 +98,10 @@ class ApiService {
         uri,
         headers: {'Content-Type': 'application/json'},
         body: json.encode({
-          'to_email': toEmail,
-          'patient_name': patientName,
-          'confidence': confidence,
+          'to_email':       toEmail,
+          'patient_name':   patientName,
+          'label':          label,
+          'confidence':     confidence,
           'recommendation': recommendation,
         }),
       ).timeout(const Duration(seconds: 15));

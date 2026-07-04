@@ -118,17 +118,16 @@ class _ScanScreenState extends State<ScanScreen> {
         ));
       } catch (_) {}
 
-      // Kirim notifikasi email jika hasil TB Positif (lewat backend Flask)
-      if (saved.isTBPositive) {
-        try {
-          await ApiService.sendTbAlertEmail(
-            toEmail: user.email,
-            patientName: saved.patientName,
-            confidence: saved.confidence,
-            recommendation: saved.recommendation,
-          );
-        } catch (_) {}
-      }
+      // Kirim notifikasi email setiap scan berhasil (TB Positif maupun Normal)
+      try {
+        await ApiService.sendScanResultEmail(
+          toEmail:        user.email,
+          patientName:    saved.patientName,
+          label:          saved.label,
+          confidence:     saved.confidence,
+          recommendation: saved.recommendation,
+        );
+      } catch (_) {}
 
       setState(() => _analyzing = false);
       if (mounted) Navigator.pushReplacementNamed(context, '/result', arguments: saved);
